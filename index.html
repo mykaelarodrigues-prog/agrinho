@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Programa Agrinho - Educação ambiental e agrícola para crianças">
+    <title>Agrinho 🌱 | Aprenda com o Campo!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- HEADER / BARRA DE NAVEGAÇÃO MELHORADA -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                🌱 <span>Agrinho</span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="navigateTo('home')">Início</a></li>
+                <li><a href="#sobre" onclick="navigateTo('sobre')">Sobre</a></li>
+                <li><a href="#aprenda" onclick="navigateTo('aprenda')">Aprenda</a></li>
+                <li><a href="#jogos" onclick="navigateTo('jogos')">Jogos</a></li>
+                <li><a href="#quiz" onclick="navigateTo('quiz')">Quiz</a></li>
+            </ul>
+
+            <button onclick="toggleTheme()" class="theme-toggle" id="themeBtn" aria-label="Alternar tema">🌞</button>
+            
+            <!-- Botão Menu Mobile -->
+            <button class="menu-mobile" id="menuMobile" aria-label="Abrir menu">
+                ☰
+            </button>
+        </nav>
+    </header>
+
+    <div class="seed-counter" id="seedCounter">
+        🌱 Sementes: <span id="seedCount">0</span>
+    </div>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Olá, pequeno agricultor! 👋</h1>
+            <p>Venha aprender sobre agricultura, natureza e como cuidar do nosso planeta com o <strong>Programa Agrinho</strong>!</p>
+            <button onclick="navigateTo('aprenda')" class="btn">Começar a plantar conhecimento 🌱</button>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+        <div class="container">
+            <h2 class="section-title">O que é o Agrinho? 🌾</h2>
+            <div class="cards">
+                <div class="card">
+                    <img src="https://picsum.photos/id/1016/600/300" alt="Crianças no campo">
+                    <div class="card-content">
+                        <h3>📚 Educação no Campo</h3>
+                        <p>O Agrinho é um programa educativo que ensina crianças sobre agricultura sustentável, meio ambiente e alimentação saudável.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/1077/600/300" alt="Biodigestor">
+                    <div class="card-content">
+                        <h3>♻️ Sustentabilidade</h3>
+                        <p>Aprenda como transformar resíduos em energia com biodigestores e cuidar do solo para o futuro.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/201/600/300" alt="Animais">
+                    <div class="card-content">
+                        <h3>🐄 Vida no Campo</h3>
+                        <p>Conheça os animais, as plantas e como a agricultura ajuda a alimentar o mundo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APRENDA -->
+    <section id="aprenda">
+        <div class="container">
+            <h2 class="section-title">Vamos Aprender! 📖</h2>
+            <div class="cards">
+                <div class="card biodigestor">
+                    <div class="card-content">
+                        <h3>1. Entrada de Resíduos</h3>
+                        <p>Esterco, restos de comida e plantas vão para o biodigestor.</p>
+                    </div>
+                </div>
+                <div class="card biodigestor">
+                    <div class="card-content">
+                        <h3>2. Digestão Anaeróbica</h3>
+                        <p>Bactérias trabalham sem oxigênio e produzem biogás (metano).</p>
+                    </div>
+                </div>
+                <div class="card biodigestor">
+                    <div class="card-content">
+                        <h3>3. Resultados</h3>
+                        <p>Biogás para cozinhar + Biofertilizante rico em nutrientes!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOGOS -->
+    <section id="jogos">
+        <div class="container">
+            <h2 class="section-title">Brinque e Aprenda! 🎮</h2>
+            <div class="cards">
+                <div class="card" onclick="collectSeed()">
+                    <img src="https://picsum.photos/id/133/600/300" alt="Jogo da colheita">
+                    <div class="card-content">
+                        <h3>🌽 Colheita Rápida</h3>
+                        <p>Clique para colher sementes e ganhar pontos!</p>
+                        <button onclick="collectSeed(); event.stopImmediatePropagation()" class="btn">Colher 🌱</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz">
+        <div class="container">
+            <h2 class="section-title">Teste seus Conhecimentos! 🧠</h2>
+            <div class="quiz-container" id="quizBox">
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <h3 id="questionText"></h3>
+                <div id="options"></div>
+                <div id="feedback"></div>
+                <button onclick="nextQuestion()" id="nextBtn" class="btn" style="display:none;">Próxima Pergunta →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title">Fale com o Agrinho! ✉️</h2>
+            <form id="contactForm" class="form-container">
+                <label for="nome">Seu nome:</label>
+                <input type="text" id="nome" required>
+                
+                <label for="idade">Sua idade:</label>
+                <input type="number" id="idade" min="6" max="14" required>
+                
+                <label for="mensagem">O que você aprendeu hoje?</label>
+                <textarea id="mensagem" rows="5" required></textarea>
+                
+                <button type="submit" class="btn">Enviar para o Agrinho! 🚀</button>
+                
+                <div id="formSuccess" class="form-success"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>🌱 Programa Agrinho - Aprendendo a cuidar da Terra</p>
+        <p>Feito com ❤️ para crianças que amam o campo</p>
+    </footer>
+
+    <div class="nav-bottom">
+        <button onclick="navigateTo('home')">🏠</button>
+        <button onclick="navigateTo('aprenda')">📚</button>
+        <button onclick="navigateTo('quiz')">❓</button>
+        <button onclick="collectSeed()">🌱</button>
+    </div>
+    <!-- SETA PARA VOLTAR AO TOPO -->
+    <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">
+        ↑
+    </button>
+
+    <script src="script.js"></script>
+   
+</body>
+</html>
